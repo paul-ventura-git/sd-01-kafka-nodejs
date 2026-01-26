@@ -7,6 +7,12 @@ app.use(express.json());
 const kafka = createKafkaClient('api-gateway-service');
 const producer = kafka.producer();
 
+/**
+ * API Gateway Service
+ * - Expone un endpoint HTTP para crear órdenes
+ * - Publica eventos "OrderCreated" en Kafka
+ * - Es un PRODUCER en Kafka
+ */
 async function start() {
   await producer.connect();
   console.log('✅ API Gateway conectado a Kafka');

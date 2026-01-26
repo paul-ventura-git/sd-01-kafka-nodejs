@@ -4,6 +4,13 @@ const kafka = createKafkaClient('payments-service');
 const consumer = kafka.consumer({ groupId: 'payments-group' });
 const producer = kafka.producer();
 
+/**
+ * Payments Service
+ * - Se suscribe a eventos "OrderCreated" en Kafka
+ * - Procesa pagos (simulado)
+ * - Publica eventos "PaymentProcessed" en Kafka
+ * - Es un CONSUMER y PRODUCER en Kafka
+ */
 async function start() {
   await producer.connect();
   await consumer.connect();

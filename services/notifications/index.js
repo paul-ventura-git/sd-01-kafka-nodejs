@@ -3,6 +3,12 @@ const { createKafkaClient } = require('../../common/kafka');
 const kafka = createKafkaClient('notifications-service');
 const consumer = kafka.consumer({ groupId: 'notifications-group' });
 
+/**
+ * Notifications Service
+ * - Se suscribe a eventos "PaymentProcessed" en Kafka
+ * - Envía notificaciones a los usuarios (simulado con logs)
+ * - Es un CONSUMER en Kafka
+ */
 async function start() {
   await consumer.connect();
   await consumer.subscribe({ topic: 'payments', fromBeginning: true });
